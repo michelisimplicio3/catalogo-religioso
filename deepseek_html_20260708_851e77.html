@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo Digital – Artigos Religiosos Católicos | São João Paulo II</title>
+<style>
+  :root{
+    --rosa: #f2b8c6;
+    --rosa-claro: #fbe4ea;
+    --rosa-escuro: #c9376b;
+    --vinho: #7a1e3a;
+    --dourado: #c9a24b;
+    --creme: #fff8f2;
+    --texto: #4a2436;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--creme);
+    color: var(--texto);
+  }
+  header.hero{
+    background: linear-gradient(160deg, var(--vinho) 0%, var(--rosa-escuro) 55%, var(--rosa) 100%);
+    color: #fff;
+    text-align:center;
+    padding: 60px 20px 90px;
+    position: relative;
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute;
+    bottom:-2px;left:0;right:0;
+    height:60px;
+    background: var(--creme);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+  .cross{
+    font-size: 34px;
+    letter-spacing: 10px;
+    opacity:.85;
+    margin-bottom: 6px;
+  }
+  header.hero h1{
+    font-size: 2.6em;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 10px rgba(0,0,0,.25);
+  }
+  header.hero p.subtitle{
+    margin-top:10px;
+    font-size:1.15em;
+    font-style: italic;
+    opacity:.95;
+  }
+  .santo-destaque{
+    max-width: 1100px;
+    margin: -70px auto 40px;
+    background:#fff;
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(122,30,58,.18);
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    overflow:hidden;
+    z-index: 2;
+    position:relative;
+  }
+  .santo-destaque .img-placeholder{
+    width: 320px;
+    max-width: 100%;
+    height: 320px;
+    background: linear-gradient(135deg, var(--rosa), var(--rosa-escuro));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 5em;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0,0,0,.3);
+    flex-shrink:0;
+  }
+  .santo-texto{
+    flex:1;
+    min-width: 280px;
+    padding: 30px 36px;
+  }
+  .santo-texto h2{
+    color: var(--vinho);
+    font-size: 1.7em;
+    margin-bottom: 10px;
+  }
+  .santo-texto p{
+    line-height:1.6;
+    color:#5a3245;
+  }
+  .frase-santo{
+    margin-top:14px;
+    font-style:italic;
+    color: var(--rosa-escuro);
+    border-left: 4px solid var(--dourado);
+    padding-left: 12px;
+  }
+  .faixa-slogans{
+    max-width: 1100px;
+    margin: 0 auto 50px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-around;
+    text-align:center;
+    gap: 20px;
+    padding: 0 20px;
+  }
+  .faixa-slogans div{
+    flex:1;
+    min-width: 150px;
+  }
+  .faixa-slogans .icone{
+    font-size: 1.8em;
+    color: var(--dourado);
+    margin-bottom:6px;
+  }
+  .faixa-slogans strong{
+    display:block;
+    color: var(--vinho);
+    font-size:.95em;
+    letter-spacing:.5px;
+  }
+  h2.section-title{
+    text-align:center;
+    color: var(--vinho);
+    font-size: 2em;
+    margin: 10px auto 6px;
+    position:relative;
+  }
+  p.section-sub{
+    text-align:center;
+    color: var(--rosa-escuro);
+    font-style: italic;
+    margin-bottom: 34px;
+  }
+  .divider{
+    width:80px;height:3px;
+    background: var(--dourado);
+    margin: 12px auto 30px;
+    border-radius: 3px;
+  }
+  .grid{
+    max-width: 1200px;
+    margin: 0 auto 60px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 26px;
+    padding: 0 24px;
+  }
+  .card{
+    background:#fff;
+    border-radius: 16px;
+    overflow:hidden;
+    box-shadow: 0 6px 20px rgba(122,30,58,.10);
+    transition: transform .25s ease, box-shadow .25s ease;
+    display:flex;
+    flex-direction:column;
+  }
+  .card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(122,30,58,.22);
+  }
+  .card .img-placeholder{
+    width:100%;
+    aspect-ratio: 1/1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 3.5em;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,.3);
+    text-align:center;
+    padding:10px;
+    font-weight:bold;
+  }
+  .card .img-placeholder small{
+    display:block;
+    font-size:.25em;
+    opacity:.9;
+    font-weight:normal;
+    margin-top:4px;
+  }
+  .card .info{
+    padding: 16px 18px 20px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+  }
+  .card h3{
+    color: var(--vinho);
+    font-size:1.08em;
+    margin-bottom:6px;
+  }
+  .card p.desc{
+    font-size:.9em;
+    color:#6d4a5a;
+    flex:1;
+    margin-bottom: 12px;
+    line-height:1.4;
+  }
+  .card .preco{
+    font-size:1.15em;
+    font-weight:bold;
+    color: var(--rosa-escuro);
+    margin-bottom:10px;
+  }
+  .card .badge{
+    display:inline-block;
+    background: var(--dourado);
+    color:#fff;
+    font-size:.7em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom:8px;
+    width:fit-content;
+    letter-spacing:.5px;
+  }
+  .btn-comprar{
+    background: linear-gradient(135deg, var(--rosa-escuro), var(--vinho));
+    color:#fff;
+    border:none;
+    padding: 10px 0;
+    border-radius: 30px;
+    font-size:.95em;
+    cursor:pointer;
+    text-decoration:none;
+    text-align:center;
+    display:block;
+    transition: opacity .2s;
+  }
+  .btn-comprar:hover{ opacity:.88; }
+
+  footer{
+    background: linear-gradient(160deg, var(--vinho), #4a1226);
+    color:#fdeef2;
+    text-align:center;
+    padding: 50px 20px 30px;
+    margin-top:20px;
+  }
+  footer h3{
+    font-size:1.4em;
+    margin-bottom: 10px;
+  }
+  footer p{
+    opacity:.9;
+    margin-bottom: 6px;
+  }
+  .contatos{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+    gap:26px;
+    flex-wrap:wrap;
+    font-size:.95em;
+  }
+  .contatos span{ opacity:.9; }
+  .rodape-final{
+    margin-top: 30px;
+    font-size:.8em;
+    opacity:.6;
+  }
+  .categoria-wrap{ padding-top: 10px; }
+
+  .bg-rosa{ background: linear-gradient(135deg, #f2b8c6, #c9376b); }
+  .bg-dourado{ background: linear-gradient(135deg, #e8c87a, #c9a24b); }
+  .bg-vinho{ background: linear-gradient(135deg, #c9376b, #7a1e3a); }
+  .bg-azul{ background: linear-gradient(135deg, #7ec8e3, #2a7a9e); }
+  .bg-verde{ background: linear-gradient(135deg, #8bc98a, #2d7a3a); }
+  .bg-laranja{ background: linear-gradient(135deg, #f0c27a, #c97a2a); }
+  .bg-amarelo{ background: linear-gradient(135deg, #f5e67a, #c9a02a); }
+  .bg-roxo{ background: linear-gradient(135deg, #c98ac9, #7a2a7a); }
+  .bg-vermelho{ background: linear-gradient(135deg, #e87a7a, #9e2a2a); }
+
+  @media print{
+    @page{ size: A4; margin: 0; }
+    body{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .santo-destaque, header.hero, footer, .faixa-slogans{
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .grid{
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .categoria-wrap{ page-break-before: always; break-before: page; }
+    .categoria-wrap:first-of-type{ page-break-before: auto; break-before: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="cross">✝</div>
+  <h1>Catálogo de Artigos Religiosos Católicos</h1>
+  <p class="subtitle">Fé que inspira · Produtos que evangelizam · Presentes que você confia</p>
+</header>
+
+<section class="santo-destaque">
+  <div class="img-placeholder bg-dourado">✝<br><small>São João Paulo II</small></div>
+  <div class="santo-texto">
+    <h2>São João Paulo II, Rogai por Nós</h2>
+    <p>Em homenagem a São João Paulo II, um dos maiores papas da história da Igreja, apresentamos nossa coleção especial de artigos religiosos católicos — terços, medalhas, ícones e lembranças abençoadas para fortalecer sua fé e evangelizar através da devoção.</p>
+    <p class="frase-santo">"Não tenhais medo! Abri de par em par as portas a Cristo!" — São João Paulo II</p>
+  </div>
+</section>
+
+<div class="faixa-slogans">
+  <div><div class="icone">✝</div><strong>Fé que Inspira</strong></div>
+  <div><div class="icone">🕊</div><strong>Produtos que Evangelizam</strong></div>
+  <div><div class="icone">🎁</div><strong>Presentes que Você Confia</strong></div>
+  <div><div class="icone">⭐</div><strong>Amor e Qualidade</strong></div>
+</div>
+
+<!-- COLEÇÃO SÃO JOÃO PAULO II -->
+<section class="categoria-wrap">
+  <h2 class="section-title">Coleção São João Paulo II</h2>
+  <p class="section-sub">Peças especiais em homenagem ao Santo Papa</p>
+  <div class="divider"></div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img-placeholder bg-dourado">✝<br><small>Ícone JPII</small></div>
+      <div class="info">
+        <span class="badge">Ícone Sacro</span>
+        <h3>Ícone São João Paulo II</h3>
+        <p class="desc">Ícone sacro pintado à mão em estilo bizantino, moldura dourada. "Não tenhais medo, abri as portas a Cristo."</p>
+        <a href="#" class="btn-comprar">Comprar Agora</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-placeholder bg-vinho">🖼<br><small>Placa JPII</small></div>
+      <div class="info">
+        <span class="badge">Decoração</span>
+        <h3>Placa Decorativa São João Paulo II</h3>
+        <p class="desc">Placa em MDF gravada a laser com base de apoio, ideal para mesa, escritório ou oratório.</p>
+        <a href="#" class="btn-comprar">Comprar Agora</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-placeholder bg-dourado">⭐<br><small>Medalha JPII</small></div>
+      <div class="info">
+        <span class="badge">Medalha</span>
+        <h3>Medalha Italiana JPII</h3>
+        <p class="desc">Medalha dupla face, um lado com São João Paulo II e outro com Nossa Senhora de Częstochowa. Tamanho: 2cm.</p>
+        <a href="#" class="btn-comprar">Comprar Agora</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-placeholder bg-rosa">📿<br><small>Dezena JPII</small></div>
+      <div class="info">
+        <span class="badge">Dezena</span>
+        <h3>Dezena Devocional São João Paulo II</h3>
+        <p class="desc">Mini terço (dezena) com medalha central de São João Paulo II, contas de cristal e crucifixo.</p>
+        <a href="#" class="btn-comprar">Comprar Agora</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TERÇOS ARTESANAIS -->
+<section class="categoria-wrap">
+  <h2 class="section-title">Terços Artesanais</h2>
+  <p class="section-sub">Feitos à mão, em diversas cores e materiais</p>
+  <div class="divider"></div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img-placeholder bg-rosa">📿<br><small>Terço Branco</small></div>
+      <div class="info">
+        <span class="badge">Artesanal</span>
+        <h3>Terço Pérola Branco</h3>
+        <p class="desc">Contas de pérola branca, medalhão central sacro e crucifixo prateado.</p>
+        <a href="#" class="btn-comprar">Comprar Agora</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-placeholder bg-vermelho">📿<br><small>Terço Vermelho</small></div>
+      <div class="info">
+        <span class="badge">Artesanal</span>
+        <h3>Terço Pérola & Vermelho</h3>
+        <p class="desc">Contas de pérola branca intercaladas com detalhes vermelhos, medalhão sacro central.</p>
+        <a href="#" class="btn-comprar">Comprar Agora</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-placeholder bg-vermelho">📿<br><small>Terço Vermelho</small></div>
+      <div class="info">
+        <span class="badge">Artesanal</span>
+        <h3>Terço Cristal Vermelho</h3>
+        <p class="desc">Contas facetadas vermelhas com detalhes dourados e medalhão do Sagrado Coração.</p>
+        <a href="#" class="btn-comprar">Comprar Agora</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-placeholder bg-azul">📿<br><small>Terço Azul</small></div>
+      <div class="info">
+        <span class="badge">Artesanal</span>
+        <h3>Terço Pérola Azul Marinho</h3>
+        <p class="desc">Contas azuis com brilho perolado, detalhes em cristal transparente e crucifixo prateado.</p>
+        <a href="#" class="btn-comprar">Comprar Agora</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-placeholder bg-verde">📿<br><small>Terço Verde</small></div>
+      <div class="info">
+        <span class="badge">Artesanal</span>
+        <h3>Terço Pérola Verde Esmeralda</h3>
+        <p class="desc">Contas verdes com detalhes em âmbar e dourado, medalhão de Nossa Senhora de Guadalupe.</p>
+        <a href="#" class="btn-comprar">Comprar Agora</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-placeholder bg-laranja">📿<br><small>Terço Âmbar</small></div>
+      <div class="info">
+        <span class="badge">Artesanal</span>
+        <h3>Terço Pérola Âmbar & Prata</h3>
+        <p class="desc">Contas em tom âmbar dourado intercaladas com pérolas brancas e prateadas.</p>
+        <a href="#" class="btn-comprar">Comprar Agora</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-placeholder bg-rosa">📿<br><small>Terço Rosa</small></div>
+      <div class="info">
+        <span class="badge">Artesanal</span>
+        <h3>Terço Rosa Cristal</h3>
+        <p class="desc">Contas rosa translúcidas com detalhes dourados trançados e crucifixo dourado.</p>
+        <a href="#" class="btn-comprar">Comprar Agora</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-placeholder bg-rosa">❤️<br><small>Terço Coração</small></div>
+      <div class="info">
+        <span class="badge">Artesanal</span>
+        <h3>Terço Rosa Delicado</h3>
+        <p class="desc">Contas rosa translúcidas com miçangas trançadas e crucifixo dourado, apresentação especial.</p>
+        <a href="#" class="btn-comprar">Comprar Agora</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-placeholder bg-amarelo">📿<br><small>Terço Amarelo</small></div>
+      <div class="info">
+        <span class="badge">Artesanal</span>
+        <h3>Terço Pérola Amarelo com Medalhão</h3>
+        <p class="desc">Contas amarelas perolizadas, medalhão sacro central e crucifixo prateado.</p>
+        <a href="#" class="btn-comprar">Comprar Agora</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-placeholder bg-amarelo">📿<br><small>Terço Amarelo</small></div>
+      <div class="info">
+        <span class="badge">Artesanal</span>
+        <h3>Terço Pérola Amarelo Clássico</h3>
+        <p class="desc">Contas amarelas com detalhes em cristal, medalhão sacro e crucifixo tradicional.</p>
+        <a href="#" class="btn-comprar">Comprar Agora</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACESSÓRIOS DEVOCIONAIS -->
+<section class="categoria-wrap">
+  <h2 class="section-title">Acessórios Devocionais</h2>
+  <p class="section-sub">Chaveiros, crucifixos e mini-terços para presentear</p>
+  <div class="divider"></div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img-placeholder bg-dourado">🔑<br><small>Chaveiros</small></div>
+      <div class="info">
+        <span class="badge">Kit</span>
+        <h3>Kit Chaveiros Terço (3 unidades)</h3>
+        <p class="desc">Chaveiros com mini-terço em pérolas coloridas — rosa, azul e branco — crucifixo e medalha sacra.</p>
+        <a href="#" class="btn-comprar">Comprar Agora</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-placeholder bg-dourado">✝<br><small>Crucifixos</small></div>
+      <div class="info">
+        <span class="badge">Peças Avulsas</span>
+        <h3>Crucifixos Metálicos Sortidos</h3>
+        <p class="desc">Coleção de crucifixos em metal prateado, diversos tamanhos e estilos, ideais para artesanato ou reposição.</p>
+        <a href="#" class="btn-comprar">Comprar Agora</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="cross" style="font-size:24px;">✝</div>
+  <h3>Fé, Devoção e Qualidade em Cada Detalhe</h3>
+  <p>Artigos religiosos católicos feitos com amor para levar a Palavra e a devoção a cada lar.</p>
+  <p><em>"São João Paulo II, rogai por nós!"</em></p>
+  <div class="contatos">
+    <span>📱 WhatsApp: (11) 98765-4321</span>
+    <span>📍 Entrega para todo o Brasil</span>
+    <span>💳 Aceitamos Pix, cartão e boleto</span>
+  </div>
+  <div class="rodape-final">© 2026 Catálogo Digital de Artigos Religiosos Católicos — Todos os direitos reservados</div>
+</footer>
+
+</body>
+</html>
